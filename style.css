@@ -1,0 +1,93 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  --key-light: linear-gradient(to bottom, #ffffff, #e6e6e6);
+  --key-hover: linear-gradient(to bottom, #f9f9f9, #dcdcdc);
+  --key-active: linear-gradient(to bottom, #ffd369, #f4a261);
+
+  --shadow-default: 0 6px 0 #ccc, 0 10px 15px rgba(0, 0, 0, 0.2);
+  --shadow-pressed: 0 2px 0 #bbb, 0 5px 10px rgba(0, 0, 0, 0.2);
+  --shadow-playing: 0 2px 0 #d18b2c, 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.container {
+  text-align: center;
+  padding: 2rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  opacity: 0.8;
+  margin-bottom: 2rem;
+}
+
+.keys {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.key {
+  width: 60px;
+  height: 180px;
+  border: none;
+  border-radius: 12px;
+  background: var(--key-light);
+  color: #333;
+  font-weight: bold;
+  font-size: 1.2rem;
+  cursor: pointer;
+  user-select: none;
+
+  box-shadow: var(--shadow-default);
+  transition:
+    transform 0.1s ease-in-out,
+    box-shadow 0.1s ease-in-out,
+    background 0.1s;
+}
+
+.key:hover {
+  background: var(--key-hover);
+}
+
+.key:active {
+  transform: translateY(6px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.key.playing {
+  background: var(--key-active);
+  color: #000;
+  transform: translateY(6px);
+  box-shadow: var(--shadow-playing);
+}
+
+@media (max-width: 500px) {
+  .key {
+    width: 45px;
+    height: 140px;
+    font-size: 1rem;
+  }
+}
